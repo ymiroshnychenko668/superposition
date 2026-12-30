@@ -57,6 +57,8 @@ pub struct Envs {
     pub service_prefix: &'static str,
     #[serde(default)]
     pub auth_z: bool,
+    #[serde(default)]
+    pub sso_logout: bool,
 }
 
 #[derive(PartialEq, Clone, IsEmpty, QueryParam, Default, Deserialize)]

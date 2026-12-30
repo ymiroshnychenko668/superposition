@@ -164,6 +164,7 @@ async fn main() -> Result<()> {
         service_prefix: service_prefix_str,
         host: get_from_env_or_default("API_HOSTNAME", String::new()),
         auth_z: is_auth_z_enabled(),
+        sso_logout: get_from_env_or_default("ENABLE_SSO_LOGOUT", false),
     };
 
     #[cfg(feature = "frontend")]

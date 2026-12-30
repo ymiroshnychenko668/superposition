@@ -11,6 +11,7 @@ use crate::{
         csr_provider::ClientSideReadyProvider,
     },
     types::{OrganisationId, Workspace},
+    utils::{use_env, use_url_base},
 };
 use leptos::*;
 use leptos_router::*;
@@ -36,9 +37,26 @@ pub fn use_org() -> Signal<OrganisationId> {
 
 #[component]
 pub fn CommonLayout(children: Children) -> impl IntoView {
+    let logout = use_env().sso_logout.then(|| {
+        let url = format!("{}/sso/logout", use_url_base());
+        // Leave the client router so the gateway can end the browser session.
+        view! {
+            <a
+                href=url
+                rel="external"
+                class="btn btn-sm btn-outline ml-auto mb-4 shrink-0 gap-2 normal-case"
+            >
+                <i class="ri-logout-box-r-line" aria-hidden="true"></i>
+                "Sign out"
+            </a>
+        }
+    });
     view! {
         <main class="relative h-full w-full p-8 overflow-x-hidden transition-all duration-200 ease-soft-in-out">
-            <Breadcrumbs />
+            <header class="flex items-center gap-4">
+                <Breadcrumbs />
+                {logout}
+            </header>
             {children()}
         </main>
         {move || {
