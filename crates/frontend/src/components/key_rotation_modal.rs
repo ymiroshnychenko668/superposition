@@ -4,7 +4,10 @@ use web_sys::MouseEvent;
 use crate::{
     api::{master_encryption_key, workspaces},
     components::{
-        alert::AlertType, button::Button, form::label::Label, modal::PortalModal,
+        alert::AlertType,
+        button::{Button, ButtonStyle},
+        form::label::Label,
+        modal::PortalModal,
     },
     providers::alert_provider::enqueue_alert,
     types::OrganisationId,
@@ -37,8 +40,8 @@ fn FooterActions(
     view! {
         <div class="pt-4 flex justify-end gap-3 border-t">
             <Button
-                class="btn-ghost"
                 icon_class="ri-forbid-line"
+                style=ButtonStyle::Outline
                 text="Cancel"
                 on_click=move |_| on_close.call(())
             />
@@ -80,7 +83,7 @@ fn CommonModal(
                 on_close=on_close
                 on_rotate=on_rotate
                 req_inprogress_rs=req_inprogress_rs
-                continue_btn_class="bg-red-600 hover:bg-red-700 text-white"
+                continue_btn_class="confirm-danger"
             />
         </PortalModal>
     }
@@ -251,7 +254,7 @@ pub fn MasterKeyRotationModal(
                         on_close=on_close
                         on_rotate=on_rotate
                         req_inprogress_rs=req_inprogress_rs
-                        continue_btn_class="bg-blue-600 hover:bg-blue-700 text-white"
+                        continue_btn_class=""
                     />
                 </PortalModal>
             }

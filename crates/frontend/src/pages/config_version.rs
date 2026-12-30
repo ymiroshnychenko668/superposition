@@ -76,7 +76,7 @@ pub fn ConfigVersion() -> impl IntoView {
                                     <andypf-json-viewer
                                         indent="4"
                                         expanded="true"
-                                        theme="default-light"
+                                        theme=crate::providers::theme::JSON_VIEWER_THEME
                                         show-data-types="false"
                                         show-toolbar="true"
                                         expand-icon-type="arrow"

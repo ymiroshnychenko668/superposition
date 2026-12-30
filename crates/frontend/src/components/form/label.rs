@@ -31,6 +31,7 @@ impl TooltipPosition {
 #[component]
 pub fn Label(
     #[prop(into)] title: String,
+    #[prop(into, optional)] html_for: Option<String>,
     #[prop(into, optional)] info: Option<String>,
     #[prop(into, optional)] extra_info: Option<String>,
     #[prop(into, optional)] description: Option<String>,
@@ -40,7 +41,7 @@ pub fn Label(
     let position_class = tooltip_position.to_class();
 
     view! {
-        <label class=format!("label flex flex-col items-start justify-center {class}")>
+        <label for=html_for class=format!("label flex flex-col items-start justify-center {class}")>
             <div class="flex items-center gap-1 label-text font-semibold text-base">
                 {title}
                 {info

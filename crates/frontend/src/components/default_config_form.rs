@@ -26,7 +26,7 @@ use crate::{
     components::{
         alert::AlertType,
         badge::GrayPill,
-        button::{Button, ButtonAnchor},
+        button::{Button, ButtonAnchor, ButtonStyle},
         change_form::ChangeForm,
         change_summary::{ChangeLogPopup, ChangeSummary, JsonChangeSummary},
         dropdown::{Dropdown, DropdownBtnType, DropdownDirection},
@@ -242,9 +242,8 @@ pub fn DefaultConfigForm(
                             "Create Default Config Key".to_string()
                         }}
                     </h1>
-                    <div class="w-full max-w-fit flex flex-row join">
+                    <div class="action-group">
                         <Button
-                            force_style="btn join-item px-5 py-2.5 text-white bg-gradient-to-r from-purple-500 via-purple-600 to-purple-700 shadow-lg rounded-lg"
                             on_click=move |ev: MouseEvent| {
                                 ev.prevent_default();
                                 on_submit.call(());
@@ -254,7 +253,7 @@ pub fn DefaultConfigForm(
                             loading=req_inprogress_rs.get()
                         />
                         <ButtonAnchor
-                            force_style="btn join-item px-5 py-2.5 text-white bg-gradient-to-r from-purple-500 via-purple-600 to-purple-700 shadow-lg rounded-lg"
+                            style=ButtonStyle::Outline
                             href=redirect_url_cancel.clone()
                             icon_class="ri-forbid-line"
                             text="Cancel"
@@ -266,7 +265,7 @@ pub fn DefaultConfigForm(
                     <Show when=move || !edit>
                         <div class="form-control">
                             <div class="flex items-center gap-2">
-                                <Label title="Key Name" />
+                                <Label title="Key Name" html_for="default-config-key" />
                                 {prefix
                                     .with_value(|p| {
                                         p.as_ref()
@@ -283,6 +282,7 @@ pub fn DefaultConfigForm(
                                     })}
                             </div>
                             <input
+                                id="default-config-key"
                                 disabled=edit
                                 type="text"
                                 placeholder=if prefix.with_value(|p| p.is_some()) {
@@ -426,7 +426,7 @@ pub fn DefaultConfigForm(
                             </Suspense>
                         </div>
                         <div class="form-control max-w-md w-full">
-                            <Label title="Default Value" />
+                            <Label title="Default Value" html_for="default-config-value-input" />
                             {move || {
                                 let schema_type = schema_type_s.get();
                                 let enum_variants = enum_variants_s.get();

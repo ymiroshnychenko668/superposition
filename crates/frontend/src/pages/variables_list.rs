@@ -187,13 +187,12 @@ pub fn VariablesList() -> impl IntoView {
 
                 view! {
                     <div class="h-full flex flex-col gap-4">
-                        <div class="flex justify-between">
+                        <div class="list-heading">
                             <Stat
                                 heading="Variables"
-                                icon="ri-braces-line"
                                 number=total_variables
                             />
-                            <div class="flex items-end gap-4">
+                            <div class="action-group">
                                 <VariableFilterWidget filters_rws pagination_params_rws />
                                 <Button
                                     on_click=move |_| action_rws.set(Action::Create)

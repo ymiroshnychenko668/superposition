@@ -549,7 +549,7 @@ pub fn ContextOverride() -> impl IntoView {
         <Suspense fallback=move || view! { <Skeleton /> }>
             <div class="relative h-full flex flex-col gap-8">
                 <div class="flex flex-col gap-6 flex-1 overflow-y-scroll" on:scroll=on_scroll>
-                    <div class="flex justify-between">
+                    <div class="list-heading">
                         {move || {
                             let total_items = page_resource
                                 .get()
@@ -563,10 +563,9 @@ pub fn ContextOverride() -> impl IntoView {
                                 SortBy::Asc => "ri-sort-asc",
                             };
                             view! {
-                                <div class="flex items-center gap-2">
+                                <div class="flex items-center flex-wrap gap-3">
                                     <Stat
                                         heading="Overrides"
-                                        icon="ri-guide-fill"
                                         number=total_items
                                     />
                                     <div class="w-max flex flex-col justify-center">
@@ -598,7 +597,7 @@ pub fn ContextOverride() -> impl IntoView {
                                         />
                                     </div>
                                 </div>
-                                <div class="flex items-end gap-4">
+                                <div class="action-group">
                                     <DrawerBtn
                                         drawer_id="context_filter_drawer"
                                         style=ButtonStyle::Outline

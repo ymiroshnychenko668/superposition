@@ -66,7 +66,7 @@ where
 
     view! {
         <div class="h-0 w-0 drawer drawer-end">
-            <input id=id.clone() type="checkbox" class="drawer-toggle" />
+            <input id=id.clone() type="checkbox" class="drawer-toggle" hidden=true />
 
             <div class="drawer-side z-[9999999] w-full">
                 <label for=id.clone() class="drawer-overlay" on:click=close_drawer.clone()></label>
@@ -75,7 +75,7 @@ where
                 )>
                     <div class="px-4 py-4 flex justify-between items-center">
                         <h3 class="text-lg font-bold">{header}</h3>
-                        <button class="btn btn-sm btn-circle btn-ghost" on:click=close_drawer>
+                        <button type="button" aria-label="Close" class="btn btn-sm btn-circle btn-ghost" on:click=close_drawer>
                             <i class="ri-close-line"></i>
                         </button>
                     </div>
@@ -97,7 +97,7 @@ pub fn PortalDrawer(
     view! {
         <Portal>
             <div class="h-0 w-0 z-[1500] drawer drawer-end">
-                <input type="checkbox" class="drawer-toggle" checked=true />
+                <input type="checkbox" class="drawer-toggle" hidden=true checked=true />
                 <div class="drawer-side z-[9999999] w-full">
                     <label class="drawer-overlay" on:click=move |_| { handle_close.call(()) } />
                     <div class=format!(
@@ -106,10 +106,10 @@ pub fn PortalDrawer(
                         <div class="px-4 py-4 flex justify-between items-center">
                             <h3 class="text-lg font-bold">{title.clone()}</h3>
                             <button
-                                class="btn btn-sm btn-circle btn-ghost"
+                                type="button" aria-label="Close" class="btn btn-sm btn-circle btn-ghost"
                                 on:click=move |_| { handle_close.call(()) }
                             >
-                                <i class="ri-close-line" />
+                                <i class="ri-close-line" aria-hidden="true" />
                             </button>
                         </div>
                         <div class="divider m-0" />

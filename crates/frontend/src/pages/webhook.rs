@@ -12,7 +12,7 @@ use crate::components::description::ContentDescription;
 use crate::components::input::Toggle;
 use crate::components::{
     alert::AlertType,
-    button::Button,
+    button::{Button, ButtonStyle},
     drawer::PortalDrawer,
     input::{Input, InputType},
     skeleton::{Skeleton, SkeletonVariant},
@@ -174,15 +174,14 @@ pub fn Webhook() -> impl IntoView {
                     <div class="flex flex-col gap-4">
                         <div class="flex justify-between items-center">
                             <h1 class="text-2xl font-extrabold">{webhook.name.clone()}</h1>
-                            <div class="flex flex-row join">
+                            <div class="action-group">
                                 <Button
-                                    force_style="btn join-item px-5 py-2.5 text-white bg-gradient-to-r from-purple-500 via-purple-600 to-purple-700 shadow-lg rounded-lg"
                                     on_click=move |_| action_rws.set(Action::Edit)
                                     icon_class="ri-edit-line"
                                     text="Edit"
                                 />
                                 <Button
-                                    force_style="btn join-item px-5 py-2.5 text-white bg-gradient-to-r from-purple-500 via-purple-600 to-purple-700 shadow-lg rounded-lg"
+                                    style=ButtonStyle::Danger
                                     on_click=move |_| action_rws.set(Action::Delete)
                                     icon_class="ri-delete-bin-line"
                                     text="Delete"

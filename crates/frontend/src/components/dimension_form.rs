@@ -30,7 +30,7 @@ use crate::{
 use crate::{
     components::{
         alert::AlertType,
-        button::{Button, ButtonAnchor},
+        button::{Button, ButtonAnchor, ButtonStyle},
         change_form::ChangeForm,
         change_summary::{ChangeLogPopup, ChangeSummary, JsonChangeSummary},
         cohort_schema::CohortSchema,
@@ -237,9 +237,8 @@ pub fn DimensionForm(
                 <h1 class="text-2xl font-extrabold">
                     {if edit { dimension_name_rs.get() } else { "Create Dimension".to_string() }}
                 </h1>
-                <div class="w-full max-w-fit flex flex-row join">
+                <div class="action-group">
                     <Button
-                        force_style="btn join-item px-5 py-2.5 text-white bg-gradient-to-r from-purple-500 via-purple-600 to-purple-700 shadow-lg rounded-lg"
                         on_click=move |ev: MouseEvent| {
                             ev.prevent_default();
                             on_submit.call(());
@@ -249,7 +248,7 @@ pub fn DimensionForm(
                         loading=req_inprogress_rs.get()
                     />
                     <ButtonAnchor
-                        force_style="btn join-item px-5 py-2.5 text-white bg-gradient-to-r from-purple-500 via-purple-600 to-purple-700 shadow-lg rounded-lg"
+                        style=ButtonStyle::Outline
                         href=redirect_url_cancel.clone()
                         icon_class="ri-forbid-line"
                         text="Cancel"

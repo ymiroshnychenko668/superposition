@@ -124,7 +124,7 @@ pub fn Breadcrumbs() -> impl IntoView {
 
     view! {
         <Show when=move || !breadcrumbs.get().is_empty() fallback=|| view! { <></> }>
-            <nav class="flex items-center flex-wrap gap-1 text-sm mb-4" aria-label="Breadcrumb">
+            <nav class="path" aria-label="Breadcrumb">
                 <ol class="flex items-center flex-wrap gap-1">
                     <For
                         each=move || breadcrumbs.get()
@@ -152,13 +152,13 @@ fn BreadcrumbItem(item: BreadcrumbSegment) -> impl IntoView {
     view! {
         <div class="flex items-center gap-1">
             {if item.is_current || item.href.is_empty() {
-                view! { <span class="font-bold text-gray-800">{item.label.clone()}</span> }
+                view! { <span aria-current=item.is_current.then_some("page")>{item.label.clone()}</span> }
                     .into_view()
             } else {
                 view! {
                     <A
                         href=item.href.clone()
-                        class="text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300 hover:underline"
+                        class="path-link"
                     >
                         {item.label.clone()}
                     </A>
@@ -167,7 +167,7 @@ fn BreadcrumbItem(item: BreadcrumbSegment) -> impl IntoView {
             }}
             {if show_separator {
                 view! {
-                    <span class="text-gray-400 dark:text-gray-500">
+                    <span aria-hidden="true">
                         <i class="ri-arrow-right-s-line"></i>
                     </span>
                 }

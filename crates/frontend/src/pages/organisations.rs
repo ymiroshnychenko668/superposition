@@ -109,9 +109,11 @@ pub fn Organisations() -> impl IntoView {
             view! {
                 <button
                     formaction=format!("{base}/organisations/switch/{organisation_id}")
-                    class="cursor-pointer text-blue-500"
+                    class="organisation-link"
                 >
+                    <i class="ri-building-4-line" aria-hidden="true" />
                     {organisation_id}
+                    <i class="ri-arrow-right-line ml-auto" aria-hidden="true" />
                 </button>
             }
             .into_view()
@@ -143,17 +145,16 @@ pub fn Organisations() -> impl IntoView {
                     })
                     .collect::<Vec<Map<String, Value>>>();
                 view! {
-                    <form class="h-full flex flex-col gap-4">
-                        <div class="flex justify-between">
+                    <form class="organisation-list flex flex-col gap-5">
+                        <div class="list-heading">
                             <Stat
                                 heading="Organisations"
-                                icon="ri-building-fill"
                                 number=organisations.len().to_string()
                             />
                             <Show when=move || {
                                 admin_params_rws.with(|p| p.admin.unwrap_or_default())
                             }>
-                                <div class="flex items-end gap-4">
+                                <div class="action-group">
                                     <Show when=move || envs.auth_z>
                                         <ButtonAnchor
                                             text="Authorization Settings"

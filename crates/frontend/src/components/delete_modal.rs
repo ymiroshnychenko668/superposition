@@ -10,7 +10,6 @@ pub fn DeleteModal(
     #[prop(default = false)] with_change_reason: bool,
     header_text: String,
 ) -> impl IntoView {
-    let style = "font-medium rounded-lg text-sm text-center text-white px-5 py-2.5 hover:opacity-75";
     let change_reason_rws = create_rw_signal(String::new());
     view! {
         <Show when=move || modal_visible.get()>
@@ -30,13 +29,13 @@ pub fn DeleteModal(
                         </Show>
                         <div class="flex justify-end space-x-4">
                             <button
-                                class=format!("btn bg-purple-500 {style} hover:bg-purple-500")
+                                class="btn action confirm-danger"
                                 on:click=move |_| confirm_delete.call(change_reason_rws.get())
                             >
                                 Yes, Delete
                             </button>
                             <button
-                                class=format!("btn bg-gray-400 {style} hover:bg-gray-300")
+                                class="btn action action-secondary"
                                 on:click=move |_| set_modal_visible.set(false)
                             >
                                 No

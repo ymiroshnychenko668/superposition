@@ -60,9 +60,9 @@ where
     });
 
     let btn_class = match dropdown_btn_type {
-        DropdownBtnType::Outline => "btn btn-sm text-xs m-1 w-fit btn-purple-outline",
-        DropdownBtnType::Link => "btn btn-sm text-xs m-1 w-full btn-purple-link",
-        DropdownBtnType::Fill => "btn btn-sm text-xs m-1 w-[28rem] btn-purple-fill",
+        DropdownBtnType::Outline => "btn btn-sm text-xs m-1 w-fit action-secondary",
+        DropdownBtnType::Link => "btn btn-sm text-xs m-1 w-full action-link",
+        DropdownBtnType::Fill => "btn btn-sm text-xs m-1 w-[28rem] action-primary",
         DropdownBtnType::Select => "select select-bordered w-[28rem] items-center",
     };
 

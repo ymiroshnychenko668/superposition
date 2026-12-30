@@ -14,7 +14,7 @@ use crate::components::cohort_schema::CohortSchema;
 use crate::components::description::ContentDescription;
 use crate::components::{
     alert::AlertType,
-    button::{Button, ButtonAnchor},
+    button::{Button, ButtonAnchor, ButtonStyle},
     dimension_form::{ChangeLogSummary, ChangeType, DimensionForm},
     input::{Input, InputType, Toggle},
     skeleton::{Skeleton, SkeletonVariant},
@@ -341,15 +341,14 @@ pub fn DimensionPage() -> impl IntoView {
                             </h1>
                             {if dimension.dimension != "variantIds" {
                                 view! {
-                                    <div class="w-full max-w-fit flex flex-row join">
+                                    <div class="action-group">
                                         <ButtonAnchor
-                                            force_style="btn join-item px-5 py-2.5 text-white bg-gradient-to-r from-purple-500 via-purple-600 to-purple-700 shadow-lg rounded-lg"
                                             href="edit"
                                             icon_class="ri-edit-line"
                                             text="Edit"
                                         />
                                         <Button
-                                            force_style="btn join-item px-5 py-2.5 text-white bg-gradient-to-r from-purple-500 via-purple-600 to-purple-700 shadow-lg rounded-lg"
+                                            style=ButtonStyle::Danger
                                             on_click=move |_| action_rws.set(Action::Delete)
                                             icon_class="ri-delete-bin-line"
                                             text="Delete"

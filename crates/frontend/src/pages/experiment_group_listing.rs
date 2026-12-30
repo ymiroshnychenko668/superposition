@@ -323,13 +323,12 @@ pub fn ExperimentGroupListing() -> impl IntoView {
                         .unwrap_or_default()
                         .to_string();
                     view! {
-                        <div class="flex justify-between">
+                        <div class="list-heading">
                             <Stat
                                 heading="Experiment Groups"
-                                icon="ri-flask-fill"
                                 number=total_items
                             />
-                            <div class="flex items-end gap-4">
+                            <div class="action-group">
                                 <ExperimentGroupFilterWidget
                                     filters_rws
                                     pagination_params_rws

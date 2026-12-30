@@ -7,6 +7,17 @@ use crate::providers::csr_provider::use_client_side_ready;
 pub enum ButtonStyle {
     Fill,
     Outline,
+    Danger,
+}
+
+impl ButtonStyle {
+    fn classes(self) -> &'static str {
+        match self {
+            Self::Fill => "btn action action-primary",
+            Self::Outline => "btn action action-secondary",
+            Self::Danger => "btn action action-danger",
+        }
+    }
 }
 
 #[component]
@@ -19,18 +30,9 @@ pub fn Button(
     #[prop(default = false)] loading: bool,
     #[prop(default = false)] disabled: bool,
     #[prop(default = ButtonStyle::Fill)] style: ButtonStyle,
-    #[prop(into, optional)] force_style: Option<String>,
 ) -> impl IntoView {
     let client_side_ready = use_client_side_ready();
-    let common_style =
-        "flex justify-center items-center gap-2 font-medium text-sm text-center";
-    let style = force_style.unwrap_or_else(|| {
-        match style {
-            ButtonStyle::Fill => "btn-purple px-5 py-2.5 rounded-lg",
-            ButtonStyle::Outline => "btn btn-purple-outline",
-        }
-        .to_string()
-    });
+    let style = style.classes();
 
     move || {
         let loading = loading || !*client_side_ready.get();
@@ -43,7 +45,7 @@ pub fn Button(
 
         view! {
             <button
-                class=format!("{common_style} {style} {class} {disabled_class}")
+                class=format!("{style} {class} {disabled_class}")
                 id=id.clone()
                 on:click=move |e| on_click.call(e)
                 disabled=is_disabled
@@ -53,7 +55,7 @@ pub fn Button(
                 } else {
                     view! {
                         {text.clone()}
-                        <i class=icon_class.clone() />
+                        <i class=icon_class.clone() aria-hidden="true" />
                     }
                         .into_view()
                 }}
@@ -71,30 +73,21 @@ pub fn ButtonAnchor(
     #[prop(into, default = String::from("ri-edit-2-line"))] icon_class: String,
     #[prop(default = false)] loading: bool,
     #[prop(default = ButtonStyle::Fill)] style: ButtonStyle,
-    #[prop(into, optional)] force_style: Option<String>,
 ) -> impl IntoView {
-    let common_style =
-        "flex justify-center items-center gap-2 font-medium text-sm text-center";
-    let style = force_style.unwrap_or_else(|| {
-        match style {
-            ButtonStyle::Fill => "btn-purple px-5 py-2.5 rounded-lg",
-            ButtonStyle::Outline => "btn btn-purple-outline",
-        }
-        .to_string()
-    });
+    let style = style.classes();
 
     if loading {
         view! {
-            <div class=format!("{common_style} {style} {class} hover:cursor-not-allowed") id=id>
+            <div class=format!("{style} {class} hover:cursor-not-allowed") id=id>
                 <span class="loading loading-dots loading-sm" />
             </div>
         }
         .into_view()
     } else {
         view! {
-            <A class=format!("{common_style} {style} {class}") id=id href=href>
+            <A class=format!("{style} {class}") id=id href=href>
                 {text}
-                <i class=icon_class />
+                <i class=icon_class aria-hidden="true" />
             </A>
         }
         .into_view()

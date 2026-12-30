@@ -4,7 +4,11 @@ use web_sys::MouseEvent;
 
 use crate::{
     api::workspaces,
-    components::{alert::AlertType, button::Button, modal::PortalModal},
+    components::{
+        alert::AlertType,
+        button::{Button, ButtonStyle},
+        modal::PortalModal,
+    },
     providers::alert_provider::enqueue_alert,
     types::OrganisationId,
 };
@@ -173,8 +177,8 @@ pub fn WorkspaceMigrateModal(
                 view! {
                     <div class="pt-4 flex justify-end gap-3 border-t">
                         <Button
-                            class="btn-ghost"
                             icon_class="ri-forbid-line"
+                            style=ButtonStyle::Outline
                             text="Cancel"
                             disabled=in_progress
                             on_click=move |_| handle_close.call(())

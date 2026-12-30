@@ -19,7 +19,7 @@ use superposition_types::{
 use types::PageParams;
 
 use crate::components::{
-    button::Button,
+    button::{Button, ButtonStyle},
     description::ContentDescription,
     function_form::{FunctionEditor, Mode},
     skeleton::{Skeleton, SkeletonVariant},
@@ -182,7 +182,7 @@ pub fn FunctionPage() -> impl IntoView {
                                     .collect_view()}
                             </div>
                             <div class="h-12 flex gap-2">
-                                <div class="flex justify-end join">
+                                <div class="action-group">
                                     <Show when=move || {
                                         page_params_rws.with(|p| p.tab == Stage::Draft)
                                             && mode_rws.get() == Mode::Viewer
@@ -191,7 +191,6 @@ pub fn FunctionPage() -> impl IntoView {
                                                 .is_none_or(|val| val < function.draft_edited_at)
                                     }>
                                         <Button
-                                            force_style="btn join-item px-5 py-2.5 text-white bg-gradient-to-r from-purple-500 via-purple-600 to-purple-700 shadow-lg rounded-lg"
                                             on_click=move |_| show_publish_popup.set(true)
                                             icon_class="ri-article-line"
                                             text="Publish"
@@ -202,7 +201,7 @@ pub fn FunctionPage() -> impl IntoView {
                                             && mode_rws.get() == Mode::Viewer
                                     }>
                                         <Button
-                                            force_style="btn join-item px-5 py-2.5 text-white bg-gradient-to-r from-purple-500 via-purple-600 to-purple-700 shadow-lg rounded-lg"
+                                            style=ButtonStyle::Outline
                                             on_click=move |_| mode_rws.set(Mode::Editor)
                                             icon_class="ri-edit-line"
                                             text="Edit"
@@ -210,7 +209,7 @@ pub fn FunctionPage() -> impl IntoView {
                                     </Show>
                                     <Show when=move || mode_rws.get() == Mode::Viewer>
                                         <Button
-                                            force_style="btn join-item px-5 py-2.5 text-white bg-gradient-to-r from-purple-500 via-purple-600 to-purple-700 shadow-lg rounded-lg"
+                                            style=ButtonStyle::Outline
                                             on_click=move |_| mode_rws.set(Mode::Test)
                                             icon_class="ri-microscope-line"
                                             text="Test"

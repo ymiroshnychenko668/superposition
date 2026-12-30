@@ -128,15 +128,15 @@ pub fn DefaultConfigList() -> impl IntoView {
 
             if is_folder {
                 view! {
-                    <A href=redirect_url(Some(format!("{prefix}.")))>
-                        <i class="ri-folder-open-line mr-2" />
-                        <span class="text-blue-500 underline underline-offset-2">{label}</span>
+                    <A class="config-link" href=redirect_url(Some(format!("{prefix}.")))>
+                        <i class="ri-folder-open-line" aria-hidden="true" />
+                        {label}
                     </A>
                 }
                 .into_view()
             } else {
                 view! {
-                    <A href=prefix class="ml-[22px] text-blue-500 underline underline-offset-2">
+                    <A href=prefix class="config-link">
                         {label}
                     </A>
                 }
@@ -210,9 +210,9 @@ pub fn DefaultConfigList() -> impl IntoView {
 
     view! {
         <div class="h-full flex flex-col gap-4">
-            <div class="flex justify-between">
+            <div class="list-heading">
                 <Suspense fallback=move || {
-                    view! { <Skeleton variant=SkeletonVariant::Block style_class="h-24 w-48" /> }
+                    view! { <Skeleton variant=SkeletonVariant::Block style_class="h-10 w-48" /> }
                 }>
                     {move || {
                         let default_config = default_config_resource.get().unwrap_or_default();
@@ -220,19 +220,19 @@ pub fn DefaultConfigList() -> impl IntoView {
                         view! {
                             <Stat
                                 heading="Config Keys"
-                                icon="ri-tools-line"
                                 number=total_default_config_keys
                             />
                         }
                     }}
                 </Suspense>
-                <div class="flex items-end gap-4 lg+:flex-row flex-col-reverse">
-                    <div class="flex gap-4">
+                <div class="config-tools">
+                    <div class="action-group">
                         <label class="input input-bordered flex items-center gap-2 h-9">
                             <i class="ri-search-line" />
                             <input
                                 type="text"
-                                class="grow"
+                                class="grow min-w-0"
+                                aria-label="Search configs"
                                 key="search_input"
                                 autofocus=true
                                 placeholder="Search configs"
@@ -270,7 +270,7 @@ pub fn DefaultConfigList() -> impl IntoView {
                                     pagination_params_rws.update(|p| p.reset_page());
                                 });
                             }
-                            class="label gap-4 cursor-pointer"
+                            class="label gap-2 cursor-pointer"
                         >
                             <span class="label-text min-w-max">Group Configs</span>
                             <input
@@ -280,7 +280,7 @@ pub fn DefaultConfigList() -> impl IntoView {
                             />
                         </label>
                     </div>
-                    <div class="flex gap-4">
+                    <div class="action-group">
                         <DefaultConfigFilterWidget filters_rws pagination_params_rws />
                         {move || {
                             view! {
@@ -340,7 +340,7 @@ pub fn DefaultConfigList() -> impl IntoView {
                                     show_root=false
                                 />
                                 <Table
-                                    class="!overflow-y-auto"
+                                    class="config-table !overflow-y-auto"
                                     rows=table_rows
                                     key_column="key"
                                     columns=table_columns.get()

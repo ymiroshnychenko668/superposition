@@ -1,5 +1,6 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
+    darkMode: ["selector", '[data-theme="dark"]'],
     content: [
         "*.html",
         "./src/app.rs",
@@ -48,6 +49,37 @@ module.exports = {
     },
     plugins: [require("daisyui")],
     daisyui: {
-        themes: ["light", "dark", "cupcake", "dim"],
+        themes: [
+            {
+                light: {
+                    ...require("daisyui/src/theming/themes").light,
+                    primary: "#086c63",
+                    "primary-content": "#ffffff",
+                    "base-100": "#ffffff",
+                    "base-200": "#f5f7f9",
+                    "base-300": "#dfe5ea",
+                    "base-content": "#202d3b",
+                    "--muted": "#536477",
+                    "--number": "#3659a6",
+                    "--control-border": "#becbd5",
+                    "--selection": "#daefe9",
+                    "--danger": "#b0333d",
+                },
+                dark: {
+                    ...require("daisyui/src/theming/themes").dark,
+                    primary: "#72d5be",
+                    "primary-content": "#0c302b",
+                    "base-100": "#1b242e",
+                    "base-200": "#141b23",
+                    "base-300": "#303d4b",
+                    "base-content": "#e0e7ed",
+                    "--muted": "#a2b2c2",
+                    "--number": "#adbefa",
+                    "--control-border": "#46586a",
+                    "--selection": "#203e3f",
+                    "--danger": "#ff9ba3",
+                },
+            },
+        ],
     },
 };

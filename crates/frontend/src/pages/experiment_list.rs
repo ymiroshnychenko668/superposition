@@ -123,13 +123,12 @@ pub fn ExperimentList() -> impl IntoView {
                         .unwrap_or_default()
                         .to_string();
                     view! {
-                        <div class="flex justify-between">
+                        <div class="list-heading">
                             <Stat
                                 heading="Experiments"
-                                icon="ri-test-tube-fill"
                                 number=total_items
                             />
-                            <div class="flex items-end gap-4">
+                            <div class="action-group">
                                 <ExperimentTableFilterWidget
                                     dimension_params_rws
                                     pagination_params_rws

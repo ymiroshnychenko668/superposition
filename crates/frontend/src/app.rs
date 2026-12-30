@@ -45,7 +45,7 @@ pub fn App(app_envs: Envs) -> impl IntoView {
     let service_prefix = app_envs.service_prefix;
     provide_context(app_envs.clone());
     view! {
-        <Html {..} attr:data-theme="light" />
+        <Script>{crate::providers::theme::INIT_THEME}</Script>
         {move || {
             let base = match service_prefix {
                 "" | "/" => "".to_owned(),
@@ -112,7 +112,7 @@ pub fn App(app_envs: Envs) -> impl IntoView {
         }}
         <Title text="Welcome to Superposition" />
         <script type_="text/javascript">"__APP_ENVS=" {json!(app_envs).to_string()}</script>
-        <Body class="h-screen m-0 flex bg-gray-50 overflow-y-hidden" />
+        <Body class="console" />
         <Router base=service_prefix>
             <Providers>
                 <Routes base=service_prefix.to_string()>

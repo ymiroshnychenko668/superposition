@@ -111,10 +111,9 @@ pub fn TypesPage() -> impl IntoView {
 
                 view! {
                     <div class="h-full flex flex-col gap-4">
-                        <div class="flex justify-between">
+                        <div class="list-heading">
                             <Stat
                                 heading="Type Templates"
-                                icon="ri-t-box-fill"
                                 number=types.total_items.to_string()
                             />
                             <Button

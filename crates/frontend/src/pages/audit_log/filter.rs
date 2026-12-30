@@ -378,6 +378,7 @@ pub fn AuditLogFilterWidget(
                     />
                     <Button
                         class="h-12 w-48"
+                        style=ButtonStyle::Outline
                         text="Reset"
                         icon_class="ri-restart-line"
                         on_click=move |event: web_sys::MouseEvent| {

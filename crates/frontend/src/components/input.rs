@@ -121,6 +121,7 @@ fn parse_input(value: String, schema_type: SchemaType) -> Result<Value, String> 
 #[component]
 pub fn Toggle(
     value: bool,
+    #[prop(into, default = String::new())] id: String,
     #[prop(into)] on_change: Callback<bool, ()>,
     #[prop(into, default = String::new())] class: String,
     #[prop(default = false)] disabled: bool,
@@ -131,6 +132,7 @@ pub fn Toggle(
             disabled=disabled
             on:click=move |e| on_change.call(event_target_checked(&e))
             type="checkbox"
+            id=(!id.is_empty()).then_some(id)
             name=name
             class=format!("toggle toggle-primary disabled:!bg-[currentColor] !w-[3rem] {class}")
             checked=value
@@ -214,6 +216,7 @@ fn BasicInput(
             <label class=format!("input input-bordered flex justify-between {}", class)>
                 <input
                     ref_=input_node_ref
+                    id=(!id.is_empty()).then(|| id.clone())
                     name=name
                     placeholder=placeholder
                     required=required
@@ -387,7 +390,7 @@ pub fn MonacoInput(
                         <andypf-json-viewer
                             indent="4"
                             expanded="true"
-                            theme="default-light"
+                            theme=crate::providers::theme::JSON_VIEWER_THEME
                             show-data-types="false"
                             show-toolbar="true"
                             expand-icon-type="arrow"
@@ -549,10 +552,11 @@ pub fn Input(
     match r#type {
         InputType::Toggle => match value.as_bool() {
             Some(ref v) => {
-                view! { <Toggle value=*v on_change=move |v| on_change.call(Value::Bool(v)) class name disabled /> }.into_view()
+                view! { <Toggle id value=*v on_change=move |v| on_change.call(Value::Bool(v)) class name disabled /> }.into_view()
             }
             None => view! {
                 <Toggle
+                    id
                     value=false
                     on_change=move |v| on_change.call(Value::Bool(v))
                     class

@@ -51,16 +51,17 @@ pub fn Pagination(
     };
 
     view! {
-        <div class=format!("join {class}")>
+        <div class=format!("join pagination {class}")>
             <A
                 class="join-item btn"
+                attr:aria-label="Previous page"
                 href=get_updated_query(&[("page", Some(previous_page.to_string()))])
             >
                 "«"
             </A>
-            <button class="join-item btn">
+            <span class="join-item page-index">
                 {format!("Page {} / {}", current_page, total_pages)}
-            </button>
+            </span>
             <div class="join-item btn !px-1">
                 <div class=move || {
                     format!(
@@ -71,6 +72,7 @@ pub fn Pagination(
                     <input
                         disabled=move || !*client_side_ready.get()
                         type="number"
+                        aria-label="Go to page"
                         min="1"
                         max=total_pages
                         class="w-full rounded"
@@ -90,6 +92,7 @@ pub fn Pagination(
             </div>
             <A
                 class="join-item btn"
+                attr:aria-label="Next page"
                 href=get_updated_query(&[("page", Some(next_page.to_string()))])
             >
                 "»"

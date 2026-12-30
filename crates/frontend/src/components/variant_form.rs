@@ -289,7 +289,7 @@ where
                                                     && edit && is_control_variant
                                             }>
                                                 <button
-                                                    class="btn btn-sm text-xs btn-purple-link cursor-pointer flex items-center justify-center"
+                                                    class="btn btn-sm text-xs action-link cursor-pointer flex items-center justify-center"
                                                     on:click=move |_| {
                                                         auto_populate_control
                                                             .call((resolved_config.get_value(), idx));
@@ -445,7 +445,7 @@ where
 
             <div>
                 <button
-                    class="btn btn-purple-outline btn-sm text-xs m-1"
+                    class="btn action-secondary btn-sm text-xs m-1"
                     disabled=edit
                     on:click:undelegated=on_add_variant
                 >
@@ -823,7 +823,7 @@ where
                 }}
 
                 <button
-                    class="w-fit btn btn-purple-outline btn-sm text-xs m-1"
+                    class="w-fit btn action-secondary btn-sm text-xs m-1"
                     disabled=edit
                     on:click:undelegated=on_add_variant
                 >

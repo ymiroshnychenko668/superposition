@@ -245,10 +245,9 @@ pub fn AuditLog() -> impl IntoView {
                 };
                 view! {
                     <div class="h-full flex flex-col gap-4">
-                        <div class="flex justify-between">
+                        <div class="list-heading">
                             <Stat
                                 heading="Audit Log Entries"
-                                icon="ri-file-list-3-line"
                                 number=value.audit_logs.total_items.to_string()
                             />
                             <div class="self-end">

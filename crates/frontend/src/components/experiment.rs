@@ -10,7 +10,7 @@ use superposition_types::database::models::experimentation::{
 use crate::components::datetime::Datetime;
 use crate::components::dropdown::utils::DropdownOption;
 use crate::components::{
-    button::Button,
+    button::{Button, ButtonStyle},
     table::{Table, types::Column},
 };
 use crate::logic::Conditions;
@@ -158,19 +158,18 @@ where
 {
     view! {
         <Button
-            force_style="btn join-item px-5 py-2.5 text-white bg-gradient-to-r from-purple-500 via-purple-600 to-purple-700 shadow-lg rounded-lg"
+            style=ButtonStyle::Outline
             on_click=move |_| handle_edit()
             icon_class="ri-edit-line"
             text="Edit"
         />
         <Button
-            force_style="btn join-item px-5 py-2.5 text-white bg-gradient-to-r from-purple-500 via-purple-600 to-purple-700 shadow-lg rounded-lg"
+            style=ButtonStyle::Danger
             on_click=move |_| handle_discard()
             icon_class="ri-delete-bin-line"
             text="Discard"
         />
         <Button
-            force_style="btn join-item px-5 py-2.5 text-white bg-gradient-to-r from-purple-500 via-purple-600 to-purple-700 shadow-lg rounded-lg"
             on_click=move |_| handle_start()
             icon_class="ri-guide-line"
             text="Start"
@@ -193,25 +192,24 @@ where
 {
     view! {
         <Button
-            force_style="btn join-item px-5 py-2.5 text-white bg-gradient-to-r from-purple-500 via-purple-600 to-purple-700 shadow-lg"
+            style=ButtonStyle::Danger
             on_click=move |_| handle_discard()
             icon_class="ri-delete-bin-line"
             text="Discard"
         />
         <Button
-            force_style="btn join-item px-5 py-2.5 text-white bg-gradient-to-r from-purple-500 via-purple-600 to-purple-700 shadow-lg"
+            style=ButtonStyle::Outline
             on_click=move |_| handle_conclude()
             icon_class="ri-stop-circle-line"
             text="Conclude"
         />
         <Button
-            force_style="btn join-item px-5 py-2.5 text-white bg-gradient-to-r from-purple-500 via-purple-600 to-purple-700 shadow-lg"
             on_click=move |_| handle_ramp()
             icon_class="ri-flight-takeoff-line"
             text="Ramp"
         />
         <Button
-            force_style="btn join-item px-5 py-2.5 text-white bg-gradient-to-r from-purple-500 via-purple-600 to-purple-700 shadow-lg"
+            style=ButtonStyle::Outline
             on_click=move |_| handle_pause()
             icon_class="ri-pause-line"
             text="Pause"
@@ -247,13 +245,12 @@ where
 {
     view! {
         <Button
-            force_style="btn join-item px-5 py-2.5 text-white bg-gradient-to-r from-purple-500 via-purple-600 to-purple-700 shadow-lg"
             on_click=move |_| handle_resume()
             icon_class="ri-play-line"
             text="Resume"
         />
         <Button
-            force_style="btn join-item px-5 py-2.5 text-white bg-gradient-to-r from-purple-500 via-purple-600 to-purple-700 shadow-lg"
+            style=ButtonStyle::Danger
             on_click=move |_| handle_discard()
             icon_class="ri-delete-bin-line"
             text="Discard"
@@ -326,7 +323,7 @@ where
                 {experiment.with_value(|v| v.name.clone())}
                 <span class=badge_class>{experiment.with_value(|v| v.status.to_string())}</span>
             </h1>
-            <div class="-mt-5 flex flex-row justify-end join">
+            <div class="action-group">
 
                 {move || {
                     let handle_start = handle_start.clone();

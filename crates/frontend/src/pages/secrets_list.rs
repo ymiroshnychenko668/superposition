@@ -189,9 +189,9 @@ pub fn SecretsList() -> impl IntoView {
 
                 view! {
                     <div class="h-full flex flex-col gap-4">
-                        <div class="flex justify-between">
-                            <Stat heading="Secrets" icon="ri-key-2-line" number=total_secrets />
-                            <div class="flex items-end gap-4">
+                        <div class="list-heading">
+                            <Stat heading="Secrets" number=total_secrets />
+                            <div class="action-group">
                                 <SecretFilterWidget filters_rws pagination_params_rws />
                                 <Button
                                     on_click=move |_| action_rws.set(Action::Create)

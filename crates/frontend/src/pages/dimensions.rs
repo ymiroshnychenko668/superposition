@@ -111,10 +111,9 @@ pub fn Dimensions() -> impl IntoView {
                 };
                 view! {
                     <div class="h-full flex flex-col gap-4">
-                        <div class="flex justify-between">
+                        <div class="list-heading">
                             <Stat
                                 heading="Dimensions"
-                                icon="ri-ruler-2-fill"
                                 number=value.total_items.to_string()
                             />
                             <ButtonAnchor

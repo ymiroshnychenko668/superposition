@@ -182,6 +182,7 @@ pub(super) fn DefaultConfigFilterWidget(
                     />
                     <Button
                         class="h-12 w-48"
+                        style=ButtonStyle::Outline
                         text="Reset"
                         on_click=move |event: MouseEvent| {
                             event.prevent_default();

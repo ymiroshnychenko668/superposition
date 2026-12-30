@@ -53,7 +53,6 @@ pub fn ConfigVersionList() -> impl IntoView {
                     view! {
                         <Stat
                             heading="Config Versions"
-                            icon="ri-camera-lens-fill"
                             number=total_items
                         />
                     }

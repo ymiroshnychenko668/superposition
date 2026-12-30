@@ -1,6 +1,7 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss/base";
+@import "tailwindcss/components";
+@import "tailwindcss/utilities";
+@import "./console.css";
 
 @font-face {
     font-family: "codicon";
@@ -14,13 +15,6 @@
     filter: opacity(50%);
 }
 
-.menu li > :not(ul):not(.menu-title):not(details).active {
-    @apply bg-white;
-    @apply text-black;
-    @apply shadow-lg;
-    @apply font-bold;
-}
-
 .context_condition{
     font-size: 0.9rem;
     text-wrap: nowrap;
@@ -28,44 +22,6 @@
 
 .value_link {
     text-decoration:underline;
-}
-
-.btn-purple-outline {
-    @apply text-purple-500;
-    @apply dark:text-purple-800;
-    @apply bg-white;
-    @apply hover:bg-white;
-    @apply ring-2;
-    @apply ring-purple-500;
-    @apply dark:ring-purple-800;
-}
-
-.btn-purple-link {
-    @apply text-purple-500;
-    @apply dark:text-purple-800;
-    @apply bg-transparent;
-    @apply outline-none;
-    @apply focus:outline-none;
-    @apply border-0;
-    @apply shadow-none;
-    @apply hover:bg-transparent;
-}
-
-.btn-purple {
-    @apply text-white;
-    @apply bg-gradient-to-r;
-    @apply from-purple-500;
-    @apply via-purple-600;
-    @apply to-purple-700;
-    @apply hover:bg-gradient-to-br;
-    @apply focus:ring-4;
-    @apply focus:outline-none;
-    @apply focus:ring-purple-300;
-    @apply dark:focus:ring-purple-800;
-    @apply shadow-lg;
-    @apply shadow-purple-500/50;
-    @apply dark:shadow-lg;
-    @apply dark:shadow-purple-800/80;
 }
 
 .word-break-break {
@@ -131,14 +87,13 @@
 	@apply w-max;
 	@apply max-w-full;
 	@apply rounded-md;
-	@apply bg-gray-50;
+	@apply bg-base-200;
 	@apply px-2;
 	@apply py-1;
 	@apply text-xs;
 	@apply ring-1;
 	@apply ring-inset;
-	@apply ring-purple-700/10;
-	@apply shadow-md;
+	@apply ring-base-300;
 	@apply gap-x-2;
 	@apply overflow-hidden;
 }

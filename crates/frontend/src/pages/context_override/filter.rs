@@ -17,7 +17,7 @@ use web_sys::MouseEvent;
 use crate::{
     components::{
         badge::{GrayPill, ListPills},
-        button::Button,
+        button::{Button, ButtonStyle},
         condition_pills::Condition,
         context_form::ContextForm,
         drawer::{Drawer, close_drawer},
@@ -381,6 +381,7 @@ pub fn ContextFilterDrawer(
                     />
                     <Button
                         class="h-12 w-48"
+                        style=ButtonStyle::Outline
                         text="Reset"
                         icon_class="ri-restart-line"
                         on_click=move |event: MouseEvent| {

@@ -1,0 +1,59 @@
+import { test, expect } from "@playwright/test";
+
+// Use an isolated workspace with default config entries.
+const url = process.env.SUPERPOSITION_TEST_CONFIG_URL;
+test.skip(!url, "Set SUPERPOSITION_TEST_CONFIG_URL to a test workspace's Default Config page");
+
+test.describe("Console appearance", () => {
+  test.use({ colorScheme: "dark" });
+
+  test("uses the system theme until the reader chooses a different one", async ({ page }) => {
+    await page.goto(url!);
+    const root = page.locator("html");
+    const theme = page.getByRole("button", { name: "Dark mode" });
+    await expect(root).toHaveAttribute("data-theme", "dark");
+    await expect(theme).toHaveAttribute("aria-pressed", "true");
+    await theme.click();
+    await expect(root).toHaveAttribute("data-theme", "light");
+    await page.reload();
+    await expect(theme).toHaveAttribute("aria-pressed", "false");
+    await expect(root).toHaveAttribute("data-theme", "light");
+  });
+
+  test("collapses navigation without losing the selected section", async ({ page }) => {
+    await page.goto(url!);
+    const toggle = page.getByRole("button", { name: "Toggle navigation" });
+    const nav = page.getByRole("navigation", { name: "Main" });
+    await expect(page.getByRole("button", { name: "Filters" })).toBeEnabled();
+    await toggle.click();
+    await expect(toggle).toHaveAttribute("aria-expanded", "false");
+    await expect(nav.getByRole("link", { name: "Default Config" })).toBeVisible();
+    await toggle.click();
+    await expect(toggle).toHaveAttribute("aria-expanded", "true");
+  });
+
+  test("keeps keys, values and actions visible on narrow screens", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(url!);
+    const open = page.getByRole("button", { name: "Open navigation" });
+    const nav = page.getByRole("navigation", { name: "Main" });
+    await expect(page.getByRole("button", { name: "Filters" })).toBeEnabled();
+    await expect(nav).toBeHidden();
+    await open.click();
+    await expect(nav).toBeVisible();
+    await expect(nav.getByRole("button", { name: "Close navigation" })).toBeFocused();
+    await page.keyboard.press("Escape");
+    await expect(open).toBeFocused();
+    await expect(nav).toBeHidden();
+    for (const control of [
+      page.getByRole("link", { name: "Create Config" }),
+      page.getByRole("columnheader", { name: "Key", exact: true }),
+      page.getByRole("columnheader", { name: "Value", exact: true }),
+    ]) {
+      await expect(control).toBeVisible();
+      const box = await control.boundingBox();
+      expect(box!.x).toBeGreaterThanOrEqual(0);
+      expect(box!.x + box!.width).toBeLessThanOrEqual(390);
+    }
+  });
+});

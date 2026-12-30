@@ -147,8 +147,8 @@ pub fn Webhooks() -> impl IntoView {
                 };
                 view! {
                     <div class="h-full flex flex-col gap-4">
-                        <div class="flex justify-between">
-                            <Stat heading="Webhooks" icon="ri-webhook-fill" number=total_items />
+                        <div class="list-heading">
+                            <Stat heading="Webhooks" number=total_items />
                             <Button
                                 class="self-end"
                                 text="Create Webhook"

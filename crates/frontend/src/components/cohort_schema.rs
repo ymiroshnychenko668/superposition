@@ -18,7 +18,7 @@ use crate::types::{OrganisationId, Workspace};
 use crate::utils::{to_title_case, value_compute_fn_generator};
 use crate::{
     components::{
-        button::Button,
+        button::{Button, ButtonStyle},
         drawer::PortalDrawer,
         form::label::Label,
         input::{Input, InputType, NumberArrayInput, StringArrayInput},
@@ -366,7 +366,7 @@ pub fn CohortSchema(
                                 </div>
                                 <div class="flex justify-end gap-2">
                                     <Button
-                                        class="h-12 w-48 bg-red-500 hover:bg-red-600"
+                                        class="h-12 w-48 confirm-danger"
                                         text="Remove"
                                         icon_class="ri-delete-bin-6-line"
                                         on_click=move |_| {
@@ -381,6 +381,7 @@ pub fn CohortSchema(
                                     />
                                     <Button
                                         class="h-12 w-48"
+                                        style=ButtonStyle::Outline
                                         text="Cancel"
                                         icon_class="ri-forbid-line"
                                         on_click=move |_| action_rws.set(Action::None)
@@ -730,6 +731,7 @@ fn CohortForm(
                 />
                 <Button
                     class="h-12 w-48"
+                    style=ButtonStyle::Outline
                     text="Reset"
                     icon_class="ri-restart-line"
                     on_click=move |event: MouseEvent| {

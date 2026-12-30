@@ -16,7 +16,7 @@ use crate::api::default_configs;
 use crate::components::button::ButtonAnchor;
 use crate::components::{
     alert::AlertType,
-    button::Button,
+    button::{Button, ButtonStyle},
     default_config_form::{ChangeLogSummary, ChangeType, DefaultConfigForm},
     description::ContentDescription,
     input::{Input, InputType},
@@ -45,7 +45,7 @@ fn ConfigInfo(default_config: DefaultConfig) -> impl IntoView {
                 <div class="flex flex-col gap-4">
                     <EditorProvider>
                         <div class="flex gap-4">
-                            <div class="stat-title">"Value"</div>
+                            <label for="default-config-value-input" class="stat-title">"Value"</label>
                             <Input
                                 id="default-config-value-input"
                                 disabled=true
@@ -195,15 +195,14 @@ pub fn DefaultConfig() -> impl IntoView {
                     <div class="flex flex-col gap-4">
                         <div class="flex justify-between items-center">
                             <h1 class="text-2xl font-extrabold">{default_config.key.clone()}</h1>
-                            <div class="w-full max-w-fit flex flex-row join">
+                            <div class="action-group">
                                 <ButtonAnchor
-                                    force_style="btn join-item px-5 py-2.5 text-white bg-gradient-to-r from-purple-500 via-purple-600 to-purple-700 shadow-lg rounded-lg"
                                     href="edit"
                                     icon_class="ri-edit-line"
                                     text="Edit"
                                 />
                                 <Button
-                                    force_style="btn join-item px-5 py-2.5 text-white bg-gradient-to-r from-purple-500 via-purple-600 to-purple-700 shadow-lg rounded-lg"
+                                    style=ButtonStyle::Danger
                                     on_click=move |_| action_rws.set(Action::Delete)
                                     icon_class="ri-delete-bin-line"
                                     text="Delete"

@@ -43,7 +43,7 @@ pub fn ExpandableText(
                             view! {
                                 <div
                                     class=format!(
-                                        "inline w-fit text-[#4a00ff] cursor-pointer {}",
+                                        "inline w-fit text-primary cursor-pointer {}",
                                         if is_expanded { "pl-2" } else { "" },
                                     )
                                     on:click=move |_| is_expanded_ws.update(|val| *val = !*val)
@@ -70,28 +70,29 @@ pub fn Table(
     #[prop(default = TablePaginationProps::default())] pagination: TablePaginationProps,
 ) -> impl IntoView {
     let pagination_props = StoredValue::new(pagination);
-    let container_style = format!("{} overflow-x-auto overflow-y-clip", class);
-    let sticky_shadow_class = "after:content-[''] after:absolute after:right-0 after:top-0 after:bottom-[-1px] after:w-[5px] after:bg-[linear-gradient(90deg,rgba(0,0,0,0.1)_0%,rgba(0,0,0,0)_100%)]";
-    let get_sticky_position_classes = |index: usize, header: bool| match (header, index) {
-        (true, 0) => format!("sticky left-20 top-0 z-30 {}", sticky_shadow_class),
-        (true, _) => "sticky z-20 top-0".to_string(),
-        (false, 0) => format!("sticky left-20 z-20 {}", sticky_shadow_class),
-        _ => String::new(),
+    let container_style = format!("table-scroll overflow-x-auto overflow-y-clip {class}");
+    let sticky_position = |index, header| match (index, header) {
+        (0, true) => "pinned sticky top-0 z-30",
+        (0, false) => "pinned sticky z-20",
+        (_, true) => "sticky top-0 z-20",
+        _ => "",
     };
+    let empty = rows.is_empty();
+    let colspan = 1 + columns.iter().filter(|column| !column.hidden).count();
 
     view! {
-        <div class=container_style>
-            <table class="table table-zebra">
+        <div class=container_style tabindex="0" role="region" aria-label="Results">
+            <table class="table data-table">
                 <thead class=head_class>
-                    <tr class="bg-white">
-                        <th class="sticky left-0 top-0 z-30 bg-inherit min-w-[5rem] px-3" />
+                    <tr>
+                        <th class="row-number sticky left-0 top-0 z-30" scope="col">"#"</th>
 
                         {columns
                             .iter()
                             .filter(|column| !column.hidden)
                             .enumerate()
                             .map(|(index, column)| {
-                                let sticky_class = get_sticky_position_classes(index, true);
+                                let sticky_class = sticky_position(index, true);
                                 let col_formatter = column.column_formatter.clone();
                                 match column.sortable.clone() {
                                     types::ColumnSortable::Yes {
@@ -102,36 +103,45 @@ pub fn Table(
                                         view! {
                                             <th
                                                 class=format!(
-                                                    "px-3 bg-inherit cursor-pointer {sticky_class}",
+                                                    "px-3 bg-inherit {sticky_class}",
                                                 )
-                                                on:click=move |_| sort_fn.call(())
+                                                scope="col"
+                                                aria-sort=match (currently_sorted, sort_by) {
+                                                    (true, SortBy::Asc) => "ascending",
+                                                    (true, SortBy::Desc) => "descending",
+                                                    _ => "none",
+                                                }
                                             >
-                                                <div class="flex items-center gap-1">
+                                                <button
+                                                    type="button"
+                                                    class="flex items-center gap-1 text-left"
+                                                    on:click=move |_| sort_fn.call(())
+                                                >
                                                     {col_formatter(&column.name)}
                                                     {match (currently_sorted, sort_by) {
                                                         (false, _) => {
                                                             view! {
-                                                                <i class="ri-expand-up-down-fill ri-xl self-center" />
+                                                                <i aria-hidden="true" class="ri-expand-up-down-fill ri-xl self-center" />
                                                             }
                                                         }
                                                         (_, SortBy::Desc) => {
                                                             view! {
-                                                                <i class="ri-arrow-down-s-fill ri-xl text-purple-700" />
+                                                                <i aria-hidden="true" class="ri-arrow-down-s-fill ri-xl text-primary" />
                                                             }
                                                         }
                                                         (_, SortBy::Asc) => {
                                                             view! {
-                                                                <i class="ri-arrow-up-s-fill ri-xl text-purple-700" />
+                                                                <i aria-hidden="true" class="ri-arrow-up-s-fill ri-xl text-primary" />
                                                             }
                                                         }
                                                     }}
-                                                </div>
+                                                </button>
                                             </th>
                                         }
                                     }
                                     types::ColumnSortable::No => {
                                         view! {
-                                            <th class=format!(
+                                            <th scope="col" class=format!(
                                                 "px-3 bg-inherit {sticky_class}",
                                             )>{col_formatter(&column.name)}</th>
                                         }
@@ -143,6 +153,16 @@ pub fn Table(
                     </tr>
                 </thead>
                 <tbody class=body_class>
+                    {empty.then(|| view! {
+                        <tr>
+                            <td class="table-empty" colspan=colspan>
+                                <span>
+                                    <i class="ri-inbox-line" aria-hidden="true" />
+                                    "No results"
+                                </span>
+                            </td>
+                        </tr>
+                    })}
 
                     {rows
                         .iter()
@@ -163,8 +183,8 @@ pub fn Table(
                             };
                             let cell_class_clone = cell_class.clone();
                             view! {
-                                <tr id=row_id class="odd:bg-white even:bg-[#f2f2f2]">
-                                    <td class="sticky z-20 bg-inherit left-0 min-w-[5rem] px-3 align-top">
+                                <tr id=row_id>
+                                    <td class="row-number sticky left-0 z-20 align-top">
                                         {row_num}
                                     </td>
 
@@ -178,7 +198,7 @@ pub fn Table(
                                                 .get(&column.name)
                                                 .unwrap_or(&Value::String(String::new()))
                                                 .html_display();
-                                            let sticky_class = get_sticky_position_classes(
+                                            let sticky_class = sticky_position(
                                                 index,
                                                 false,
                                             );
@@ -188,7 +208,7 @@ pub fn Table(
                                                     formatter=column.formatter
                                                     row=row.clone()
                                                     class_name=format!(
-                                                        "min-w-48 max-w-106 px-3 bg-inherit break-words {cell_class_clone} {sticky_class}",
+                                                        "max-w-106 px-3 bg-inherit break-words {cell_class_clone} {sticky_class}",
                                                     )
                                                     is_expandable=column.expandable
                                                 />
@@ -203,14 +223,15 @@ pub fn Table(
             </table>
         </div>
         <Show when=move || {
-            pagination_props.get_value().enabled
+            let pagination = pagination_props.get_value();
+            pagination.enabled && pagination.total_pages > 1
         }>
 
             {move || {
                 let TablePaginationProps { current_page, total_pages, on_page_change, .. } = pagination_props
                     .get_value();
                 view! {
-                    <div class="mt-2 flex justify-end">
+                    <div class="table-footer">
                         <Pagination
                             current_page=current_page
                             total_pages=total_pages

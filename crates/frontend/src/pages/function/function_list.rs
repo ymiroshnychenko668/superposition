@@ -73,8 +73,8 @@ pub fn FunctionList() -> impl IntoView {
                         });
                     let total_items = value.functions.total_items.to_string();
                     view! {
-                        <div class="flex justify-between">
-                            <Stat heading="Functions" icon="ri-code-box-fill" number=total_items />
+                        <div class="list-heading">
+                            <Stat heading="Functions" number=total_items />
                             <ButtonAnchor
                                 href="action/create"
                                 text="Create Function"

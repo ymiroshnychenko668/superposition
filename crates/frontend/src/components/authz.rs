@@ -16,7 +16,7 @@ use crate::{
     api::casbin::{self, AuthzScope},
     components::{
         alert::AlertType,
-        button::Button,
+        button::{Button, ButtonStyle},
         dropdown::{Dropdown, DropdownBtnType, DropdownDirection, utils::DropdownOption},
         form::label::Label,
         modal::PortalModal,
@@ -409,11 +409,13 @@ fn PolicyViewer(
                         />
                         <div class="modal-action">
                             <Button
+                                style=ButtonStyle::Outline
                                 text="Cancel"
                                 icon_class="ri-close-line"
                                 on_click=move |_| delete_item_rws.set(None)
                             />
                             <Button
+                                style=ButtonStyle::Danger
                                 text="Delete"
                                 icon_class="ri-delete-bin-6-line"
                                 on_click={
@@ -645,11 +647,13 @@ fn RolePolicyViewer(authz_scope: StoredValue<AuthzScope>) -> impl IntoView {
                         />
                         <div class="modal-action">
                             <Button
+                                style=ButtonStyle::Outline
                                 text="Cancel"
                                 icon_class="ri-close-line"
                                 on_click=move |_| delete_item_rws.set(None)
                             />
                             <Button
+                                style=ButtonStyle::Danger
                                 text="Delete"
                                 icon_class="ri-delete-bin-6-line"
                                 on_click={
@@ -932,11 +936,13 @@ fn DomainResourceActionGroupViewer(
                         />
                         <div class="modal-action">
                             <Button
+                                style=ButtonStyle::Outline
                                 text="Cancel"
                                 icon_class="ri-close-line"
                                 on_click=move |_| delete_item_rws.set(None)
                             />
                             <Button
+                                style=ButtonStyle::Danger
                                 text="Delete"
                                 icon_class="ri-delete-bin-6-line"
                                 on_click={
@@ -1183,11 +1189,13 @@ fn ResourceActionGroupViewer(
                         />
                         <div class="modal-action">
                             <Button
+                                style=ButtonStyle::Outline
                                 text="Cancel"
                                 icon_class="ri-close-line"
                                 on_click=move |_| delete_item_rws.set(None)
                             />
                             <Button
+                                style=ButtonStyle::Danger
                                 text="Delete"
                                 icon_class="ri-delete-bin-6-line"
                                 on_click={

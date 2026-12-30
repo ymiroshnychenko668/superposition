@@ -254,6 +254,7 @@ pub fn JsonChangeSummary(
                                         "New Value"
                                     </span>
                                     <andypf-json-viewer
+                                        theme=crate::providers::theme::JSON_VIEWER_THEME
                                         indent="3"
                                         expanded="true"
                                         show-data-types="false"
@@ -279,6 +280,7 @@ pub fn JsonChangeSummary(
                                         "Old Value"
                                     </span>
                                     <andypf-json-viewer
+                                        theme=crate::providers::theme::JSON_VIEWER_THEME
                                         indent="3"
                                         expanded="true"
                                         show-data-types="false"

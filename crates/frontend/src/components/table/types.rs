@@ -52,8 +52,7 @@ pub fn default_formatter(value: &str, _row: &Map<String, Value>) -> View {
 
 pub fn default_column_formatter(value: &str) -> View {
     let column_name = to_title_case(value);
-    view! { <span class="font-medium text-sm text-black">{column_name}</span> }
-        .into_view()
+    view! { <span>{column_name}</span> }.into_view()
 }
 
 impl Column {

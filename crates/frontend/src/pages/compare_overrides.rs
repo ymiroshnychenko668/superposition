@@ -225,7 +225,7 @@ pub fn CompareOverrides() -> impl IntoView {
             }>
                 <div class="card bg-base-100 shadow">
                     <div class="card-body collapse collapse-arrow" style="overflow: unset">
-                        <input type="checkbox" checked=true />
+                        <input type="checkbox" aria-label="Add Contexts" checked=true />
                         <h2 class="card-title collapse-title h-fit !p-0">"Add Contexts"</h2>
                         <div class="collapse-content !p-0 flex flex-col gap-8">
                             {move || {

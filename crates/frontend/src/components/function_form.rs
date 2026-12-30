@@ -14,7 +14,7 @@ use web_sys::MouseEvent;
 
 use crate::components::{
     alert::AlertType,
-    button::{Button, ButtonAnchor},
+    button::{Button, ButtonAnchor, ButtonStyle},
     change_form::ChangeForm,
     dropdown::{Dropdown, DropdownBtnType, DropdownDirection},
     form::label::Label,
@@ -435,6 +435,7 @@ fn EditForm(
                         <Show when=move || edit>
                             <Button
                                 class="h-12 w-48"
+                                style=ButtonStyle::Outline
                                 text="Cancel"
                                 icon_class="ri-forbid-line"
                                 on_click=move |_| on_cancel.call(())
@@ -444,6 +445,7 @@ fn EditForm(
                         <Show when=move || !edit>
                             <ButtonAnchor
                                 class="h-12 w-48"
+                                style=ButtonStyle::Outline
                                 text="Cancel"
                                 icon_class="ri-forbid-line"
                                 href="../../../function"
@@ -799,6 +801,7 @@ pub fn TestForm(
                         />
                         <Button
                             class="h-12 w-48"
+                            style=ButtonStyle::Outline
                             text="Cancel"
                             icon_class="ri-forbid-line"
                             on_click=move |_| on_cancel.call(())

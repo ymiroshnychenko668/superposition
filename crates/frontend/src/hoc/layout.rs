@@ -2,13 +2,16 @@ use crate::{
     api::workspaces,
     components::{
         breadcrumbs::Breadcrumbs,
-        side_nav::{OrgSideNav, SideNav, SideNavCollapsedProvider},
+        side_nav::{
+            Brand, MobileNavButton, OrgSideNav, SideNav, SideNavCollapsedProvider,
+        },
         skeleton::{Skeleton, SkeletonVariant},
         toast::Toast,
     },
     providers::{
         alert_provider::{AlertProvider, AlertQueue},
         csr_provider::ClientSideReadyProvider,
+        theme::{Theme, ThemeToggle},
     },
     types::{OrganisationId, Workspace},
     utils::{use_env, use_url_base},
@@ -37,6 +40,7 @@ pub fn use_org() -> Signal<OrganisationId> {
 
 #[component]
 pub fn CommonLayout(children: Children) -> impl IntoView {
+    let has_nav = use_context::<Signal<OrganisationId>>().is_some();
     let logout = use_env().sso_logout.then(|| {
         let url = format!("{}/sso/logout", use_url_base());
         // Leave the client router so the gateway can end the browser session.
@@ -44,7 +48,7 @@ pub fn CommonLayout(children: Children) -> impl IntoView {
             <a
                 href=url
                 rel="external"
-                class="btn btn-sm btn-outline ml-auto mb-4 shrink-0 gap-2 normal-case"
+                class="sign-out"
             >
                 <i class="ri-logout-box-r-line" aria-hidden="true"></i>
                 "Sign out"
@@ -52,12 +56,19 @@ pub fn CommonLayout(children: Children) -> impl IntoView {
         }
     });
     view! {
-        <main class="relative h-full w-full p-8 overflow-x-hidden transition-all duration-200 ease-soft-in-out">
-            <header class="flex items-center gap-4">
-                <Breadcrumbs />
-                {logout}
+        <main class="console-main">
+            <header class="console-header">
+                {if has_nav {
+                    view! { <MobileNavButton /><Breadcrumbs /> }.into_view()
+                } else {
+                    view! { <Brand /> }.into_view()
+                }}
+                <div class="header-actions">
+                    <ThemeToggle />
+                    {logout}
+                </div>
             </header>
-            {children()}
+            <div class="page-content">{children()}</div>
         </main>
         {move || {
             let alert_queue = use_context::<ReadSignal<AlertQueue>>();
@@ -139,6 +150,7 @@ pub fn Layout() -> impl IntoView {
 
 #[component]
 pub fn Providers(children: Children) -> impl IntoView {
+    Theme::provide();
     view! {
         <ClientSideReadyProvider>
             <AlertProvider>

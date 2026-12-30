@@ -1,4 +1,3 @@
-use derive_more::{Deref, DerefMut};
 use leptos::*;
 use leptos_router::{A, use_location, use_route};
 use superposition_types::{PaginatedResponse, api::workspace::WorkspaceResponse};
@@ -8,19 +7,68 @@ use crate::providers::csr_provider::use_client_side_ready;
 use crate::types::{AppRoute, Envs, OrganisationId, Workspace};
 use crate::utils::use_url_base;
 
-#[derive(Deref, DerefMut, Clone, Copy, Default)]
-pub struct NavState(bool);
+#[derive(Clone, Copy)]
+struct Navigation {
+    collapsed: RwSignal<bool>,
+    mobile_open: RwSignal<bool>,
+    trigger: NodeRef<html::Button>,
+    dismiss: NodeRef<html::Button>,
+}
 
 #[component]
 pub fn SideNavCollapsedProvider(children: Children) -> impl IntoView {
-    let collapsed_rws = RwSignal::new(NavState(false));
-    provide_context(collapsed_rws);
-
+    let nav = Navigation {
+        collapsed: create_rw_signal(false),
+        mobile_open: create_rw_signal(false),
+        trigger: create_node_ref(),
+        dismiss: create_node_ref(),
+    };
+    provide_context(nav);
+    let location = use_location();
+    create_effect(move |_| {
+        let _ = location.pathname.get();
+        nav.mobile_open.set(false);
+    });
     children()
 }
 
-pub fn use_side_nav_collapsed() -> RwSignal<NavState> {
-    use_context::<RwSignal<NavState>>().unwrap()
+#[component]
+pub fn Brand() -> impl IntoView {
+    let base = use_url_base();
+    view! {
+        <A class="brand" href=format!("{base}/admin/organisations")>
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="currentColor" aria-hidden="true">
+                <path d="M14 1 27 8 14 15 1 8Z" />
+                <path d="m1 14 3.7-2L14 17l9.3-5 3.7 2-13 7Z" opacity=".76" />
+                <path d="m1 20 3.7-2L14 23l9.3-5 3.7 2-13 7Z" opacity=".52" />
+            </svg>
+            "Superposition"
+        </A>
+    }
+}
+
+#[component]
+pub fn MobileNavButton() -> impl IntoView {
+    let nav = expect_context::<Navigation>();
+    let trigger = nav.trigger;
+    view! {
+        <button
+            type="button"
+            class="icon-button mobile-menu"
+            ref_=trigger
+            aria-label="Open navigation"
+            aria-controls="navigation"
+            aria-expanded=move || nav.mobile_open.get().to_string()
+            on:click=move |_| {
+                nav.mobile_open.set(true);
+                if let Some(button) = nav.dismiss.get_untracked() {
+                    let _ = button.focus();
+                }
+            }
+        >
+            <i class="ri-menu-line" aria-hidden="true" />
+        </button>
+    }
 }
 
 fn create_org_routes(org: &str) -> Vec<AppRoute> {
@@ -54,19 +102,19 @@ fn create_routes(org: &str, workspace: &str) -> Vec<AppRoute> {
         AppRoute {
             key: format!("{base}/admin/{org}/{workspace}/experiments"),
             path: format!("{base}/admin/{org}/{workspace}/experiments"),
-            icon: "ri-test-tube-fill".to_string(),
+            icon: "ri-test-tube-line".to_string(),
             label: "Experiments".to_string(),
         },
         AppRoute {
             key: format!("{base}/admin/{org}/{workspace}/experiment-groups"),
             path: format!("{base}/admin/{org}/{workspace}/experiment-groups"),
-            icon: "ri-flask-fill".to_string(),
+            icon: "ri-flask-line".to_string(),
             label: "Experiment Groups".to_string(),
         },
         AppRoute {
             key: format!("{base}/admin/{org}/{workspace}/dimensions"),
             path: format!("{base}/admin/{org}/{workspace}/dimensions"),
-            icon: "ri-ruler-2-fill".to_string(),
+            icon: "ri-ruler-2-line".to_string(),
             label: "Dimensions".to_string(),
         },
         AppRoute {
@@ -78,7 +126,7 @@ fn create_routes(org: &str, workspace: &str) -> Vec<AppRoute> {
         AppRoute {
             key: format!("{base}/admin/{org}/{workspace}/overrides"),
             path: format!("{base}/admin/{org}/{workspace}/overrides"),
-            icon: "ri-guide-fill".to_string(),
+            icon: "ri-guide-line".to_string(),
             label: "Overrides".to_string(),
         },
         AppRoute {
@@ -90,7 +138,7 @@ fn create_routes(org: &str, workspace: &str) -> Vec<AppRoute> {
         AppRoute {
             key: format!("{base}/admin/{org}/{workspace}/types"),
             path: format!("{base}/admin/{org}/{workspace}/types"),
-            icon: "ri-t-box-fill".to_string(),
+            icon: "ri-t-box-line".to_string(),
             label: "Type Templates".to_string(),
         },
         AppRoute {
@@ -108,7 +156,7 @@ fn create_routes(org: &str, workspace: &str) -> Vec<AppRoute> {
         AppRoute {
             key: format!("{base}/admin/{org}/{workspace}/function"),
             path: format!("{base}/admin/{org}/{workspace}/function"),
-            icon: "ri-code-box-fill".to_string(),
+            icon: "ri-code-box-line".to_string(),
             label: "Functions".to_string(),
         },
         AppRoute {
@@ -120,7 +168,7 @@ fn create_routes(org: &str, workspace: &str) -> Vec<AppRoute> {
         AppRoute {
             key: format!("{base}/admin/{org}/{workspace}/config/versions"),
             path: format!("{base}/admin/{org}/{workspace}/config/versions"),
-            icon: "ri-camera-lens-fill".to_string(),
+            icon: "ri-camera-lens-line".to_string(),
             label: "Config Versions".to_string(),
         },
         AppRoute {
@@ -187,34 +235,31 @@ pub fn WorkspaceSelector(
         <Suspense fallback=move || {
             view! { <Skeleton variant=SkeletonVariant::Block style_class="h-10" /> }
         }>
-            <div class="dropdown dropdown-downm w-full max-w-xs">
+            <div class="dropdown workspace-picker">
                 <label
                     tabindex="0"
-                    class="hidden xl:group-[.collapsed]:hidden xl:flex max-xl:group-hover:flex select items-center shadow-md"
+                    class="workspace-toggle"
+                    title=move || workspace.get().0
                     on:click:undelegated=move |_| {
                         if let Some(element) = node_ref.get() {
                             let _ = element.focus();
                         }
                     }
                 >
-                    {move || { workspace.get().0 }}
+                    <i class="ri-briefcase-line" aria-hidden="true" />
+                    <span class="truncate">{move || workspace.get().0}</span>
+                    <i class="ri-expand-up-down-line ml-auto" aria-hidden="true" />
                 </label>
-                <div
-                    tabindex="0"
-                    class="xl:hidden xl:group-[.collapsed]:inline-flex max-xl:group-hover:hidden select items-center shadow-md"
-                >
-                    <i class="ri-briefcase-line" />
-                </div>
                 <ul
                     tabindex="0"
-                    class="dropdown-content menu z-[1000] max-h-96 max-xl:group-hover:w-[inherit] xl:w-[inherit] xl:group-[.collapsed]:w-[unset] p-2 flex-nowrap bg-base-100 rounded-box overflow-y-scroll overflow-x-hidden shadow"
+                    class="dropdown-content menu z-[1000] max-h-96 p-2 flex-nowrap bg-base-100 rounded-box overflow-y-auto"
                 >
                     <Show when=move || *client_side_ready.get()>
                         <label class="input input-bordered mb-3 flex items-center gap-2 h-10">
                             <i class="ri-search-line"></i>
                             <input
                                 type="text"
-                                class="grow"
+                                class="min-w-0 grow"
                                 placeholder="Search"
                                 ref_=node_ref
                                 value=search_term_rws.get_untracked()
@@ -273,114 +318,98 @@ pub fn WorkspaceSelector(
 }
 
 #[component]
-pub fn NavItem(
-    is_active: bool,
-    href: String,
-    text: String,
-    icon: String,
-) -> impl IntoView {
-    let (anchor_class, icon_wrapper_class, icon_class) = if is_active {
-        (
-            "active",
-            "text-white bg-gradient-to-r from-purple-500 via-purple-600 to-purple-700 hover:bg-gradient-to-br focus:ring-4 focus:outline-none focus:ring-purple-300 dark:focus:ring-purple-800 shadow-lg shadow-purple-500/50 dark:shadow-lg dark:shadow-purple-800/80",
-            "text-white",
-        )
-    } else {
-        ("", "shadow-xl shadow-slate-300 bg-white", "text-purple-800")
-    };
-
-    view! {
-        <A
-            href
-            class=format!(
-                "py-2.5 px-2.5 xl:px-4 xl:group-[.collapsed]:px-2.5 max-xl:group-hover:px-4 flex items-center gap-3 whitespace-nowrap {anchor_class}",
-            )
-        >
-            <div class=format!(
-                "w-8 h-8 pt-0.5 flex content-center justify-center rounded-lg {icon_wrapper_class}",
-            )>
-                <i class=format!("{icon} text-lg font-normal {icon_class}") />
-            </div>
-            <span class="max-xl:hidden xl:group-[.collapsed]:hidden max-xl:group-hover:block duration-300 opacity-100 pointer-events-none ease-soft">
-                {text}
-            </span>
-        </A>
-    }
-}
-
-#[component]
-pub fn NavComponent(
-    is_placeholder: bool,
+fn NavComponent(
     #[prop(optional)] workspace_resource: Option<
         Resource<String, PaginatedResponse<WorkspaceResponse>>,
     >,
     app_routes: Signal<Vec<AppRoute>>,
-    collapsed_rws: RwSignal<NavState>,
 ) -> impl IntoView {
+    let nav = expect_context::<Navigation>();
     let location = use_location();
-    let base = use_url_base();
-
-    move || {
-        let placeholder_class = if is_placeholder {
-            "max-xl:opacity-0 xl:hidden".to_string()
-        } else {
-            let collapsed = if *collapsed_rws.get() {
-                "collapsed"
-            } else {
-                ""
-            };
-            format!("group max-xl:fixed max-xl:z-[999] {collapsed}")
-        };
-
-        view! {
-            <nav
-                aria-hidden=is_placeholder.to_string()
-                class=format!(
-                    "{placeholder_class} h-full max-xl:min-w-fit xl:[&.collapsed]:min-w-fit xl:[&.collapsed]:w-[unset] xl:w-full max-xl:hover:w-full max-w-xs pl-2 xl:pl-4 max-xl:hover:pl-4 xl:[&.collapsed]:pl-2 py-2 max-xl:pr-2 xl:[&.collapsed]:pr-2 flex flex-col gap-2 overflow-x-visible bg-gray-50 max-xl:hover:rounded-r-xl max-xl:[&.group]:shadow-lg xl:[&.collapsed]:shadow-lg transition-all duration-500",
-                )
-            >
-                <div class="h-[84px] px-4 py-2 flex items-center justify-center gap-8">
-                    <A
-                        href=format!("{base}/admin/organisations")
-                        class="max-xl:hidden max-xl:group-hover:block xl:group-[.collapsed]:hidden text-sm font-semibold text-center text-slate-700 whitespace-nowrap"
-                    >
-                        Superposition Platform
-                    </A>
-                    <i
-                        class="ri-menu-line ri-xl h-10 w-fit px-2 xl:group-[.collapsed]:flex max-xl:group-hover:hidden flex justify-center items-center border-2 border-solid max-xl:border-transparent xl:hover:border-gray-400 rounded-lg cursor-pointer"
-                        on:click=move |_| collapsed_rws.update(|v| **v = !**v)
-                    />
-                </div>
-                {match workspace_resource {
-                    Some(workspace_resource) => {
-                        view! { <WorkspaceSelector workspace_resource app_routes /> }
-                    }
-                    None => ().into_view(),
-                }}
-                <ul class="menu flex-1 h-full w-fit xl:w-full xl:group-[.collapsed]:w-fit max-xl:group-hover:w-full !py-0 !px-2 flex-nowrap gap-1 overflow-y-auto">
-                    {move || {
-                        let pathname = location.pathname.get();
-                        app_routes
-                            .get()
-                            .into_iter()
-                            .map(|route| {
-                                let is_active = pathname.contains(&route.path);
-                                view! {
-                                    <li class="w-full">
-                                        <NavItem
-                                            href=route.path.to_string()
-                                            icon=route.icon.to_string()
-                                            text=route.label.to_string()
-                                            is_active
-                                        />
-                                    </li>
-                                }
-                            })
-                            .collect_view()
-                    }}
-                </ul>
-            </nav>
+    let close_menu = move || {
+        if nav.mobile_open.get_untracked() {
+            nav.mobile_open.set(false);
+            if let Some(trigger) = nav.trigger.get_untracked() {
+                let _ = trigger.focus();
+            }
         }
+    };
+    let close = move |_| close_menu();
+    let dismiss = nav.dismiss;
+
+    view! {
+        <Show when=move || nav.mobile_open.get()>
+            <button type="button" class="nav-backdrop" tabindex="-1" aria-label="Close navigation" on:click=close />
+        </Show>
+        <nav
+            id="navigation"
+            aria-label="Main"
+            class="sidebar"
+            class:collapsed=move || nav.collapsed.get()
+            class:open=move || nav.mobile_open.get()
+            on:keydown=move |ev| {
+                if ev.key() == "Escape" {
+                    close_menu();
+                }
+            }
+        >
+            <div class="sidebar-head">
+                <Brand />
+                <button
+                    type="button"
+                    class="icon-button desktop-menu"
+                    aria-label="Toggle navigation"
+                    title="Toggle navigation"
+                    aria-expanded=move || (!nav.collapsed.get()).to_string()
+                    on:click=move |_| nav.collapsed.update(|value| *value = !*value)
+                >
+                    <i class="ri-layout-left-line" aria-hidden="true" />
+                </button>
+                <button
+                    type="button"
+                    ref_=dismiss
+                    class="icon-button mobile-menu"
+                    aria-label="Close navigation"
+                    on:click=close
+                >
+                    <i class="ri-close-line" aria-hidden="true" />
+                </button>
+            </div>
+            {workspace_resource.map(|resource| {
+                view! { <WorkspaceSelector workspace_resource=resource app_routes /> }
+            })}
+            <ul class="nav-list">
+                {move || {
+                    let pathname = location.pathname.get();
+                    app_routes.get().into_iter().map(|route| {
+                        let active = pathname == route.path
+                            || pathname.starts_with(&format!("{}/", route.path));
+                        let label = route.label.clone();
+                        let section = match route.label.as_str() {
+                            "Experiments" => Some("Experimentation"),
+                            "Dimensions" => Some("Configuration"),
+                            "Config Versions" => Some("History"),
+                            _ => None,
+                        };
+                        view! {
+                            <li>
+                                {section.map(|label| view! { <div class="nav-section">{label}</div> })}
+                                <A
+                                    href=route.path
+                                    class=if active { "active" } else { "" }
+                                    attr:title=label.clone()
+                                    attr:aria-label=label
+                                    on:click=close
+                                >
+                                    <i class=route.icon aria-hidden="true" />
+                                    <span>{route.label}</span>
+                                </A>
+                            </li>
+                        }
+                    }).collect_view()
+                }}
+            </ul>
+        </nav>
     }
 }
 
@@ -388,35 +417,18 @@ pub fn NavComponent(
 pub fn SideNav(
     workspace_resource: Resource<String, PaginatedResponse<WorkspaceResponse>>,
 ) -> impl IntoView {
-    let collapsed_rws = use_side_nav_collapsed();
     let workspace = use_context::<Signal<Workspace>>().unwrap();
     let org = use_context::<Signal<OrganisationId>>().unwrap();
     let app_routes =
         Signal::derive(move || create_routes(&org.get().0, &workspace.get().0));
 
-    view! {
-        <NavComponent
-            is_placeholder=true
-            workspace_resource
-            app_routes
-            collapsed_rws=RwSignal::new(NavState::default())
-        />
-        <NavComponent is_placeholder=false workspace_resource app_routes collapsed_rws />
-    }
+    view! { <NavComponent workspace_resource app_routes /> }
 }
 
 #[component]
 pub fn OrgSideNav() -> impl IntoView {
-    let collapsed_rws = use_side_nav_collapsed();
     let org = use_context::<Signal<OrganisationId>>().unwrap();
     let app_routes = Signal::derive(move || create_org_routes(&org.get().0));
 
-    view! {
-        <NavComponent
-            is_placeholder=true
-            collapsed_rws=RwSignal::new(NavState::default())
-            app_routes
-        />
-        <NavComponent is_placeholder=false collapsed_rws app_routes />
-    }
+    view! { <NavComponent app_routes /> }
 }

@@ -288,13 +288,12 @@ pub fn Workspace() -> impl IntoView {
                 };
                 view! {
                     <div class="h-full flex flex-col gap-4">
-                        <div class="flex justify-between">
+                        <div class="list-heading">
                             <Stat
                                 heading="Workspaces"
-                                icon="ri-briefcase-fill"
                                 number=total_workspaces
                             />
-                            <div class="flex items-end gap-4">
+                            <div class="action-group">
                                 <Show when=move || {
                                     admin_params_rws.with(|p| p.admin.unwrap_or_default())
                                 }>
@@ -318,7 +317,7 @@ pub fn Workspace() -> impl IntoView {
                         <div class="card w-full bg-base-100 rounded-xl overflow-hidden shadow">
                             <div class="card-body overflow-y-auto overflow-x-visible">
                                 <Table
-                                    class="!overflow-y-auto"
+                                    class="workspace-table !overflow-y-auto"
                                     rows=table_rows
                                     key_column="workspace_name"
                                     columns=table_columns.get()
