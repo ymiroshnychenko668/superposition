@@ -21,7 +21,7 @@ fn render_sentinel(value: &str) -> Option<View> {
                 .into_view(),
         ),
         NOT_PRESENT => Some(
-            view! { <span class="text-[#505050] bg-[#cdcdcd] px-2 py-1 rounded">"Not Present"</span> }
+            view! { <span class="bg-base-300 text-base-content px-2 py-1 rounded">"Not Present"</span> }
                 .into_view(),
         ),
         _ => None,
@@ -238,13 +238,13 @@ pub fn JsonChangeSummary(
                     }
                     (None, Some(new_value)) => {
                         view! {
-                            <div class="flex gap-4">
+                            <div class="flex flex-col md:flex-row gap-4">
                                 <div class="flex-1 bg-red-50 border-l-4 border-red-300 rounded-r p-2">
                                     <span class="text-sm font-medium text-red-700">
                                         "Old Value"
                                     </span>
                                     <div class="mt-2">
-                                        <span class="text-[#505050] bg-[#cdcdcd] px-2 py-1 rounded">
+                                        <span class="bg-base-300 text-base-content px-2 py-1 rounded">
                                             "Not Present"
                                         </span>
                                     </div>
@@ -274,7 +274,7 @@ pub fn JsonChangeSummary(
                     }
                     (Some(old_value), None) => {
                         view! {
-                            <div class="flex gap-4">
+                            <div class="flex flex-col md:flex-row gap-4">
                                 <div class="flex-1 bg-red-50 border-l-4 border-red-300 rounded-r p-2">
                                     <span class="text-sm font-medium text-red-700">
                                         "Old Value"
@@ -321,6 +321,7 @@ pub fn ChangeLogPopup(
     #[prop(into)] title: String,
     #[prop(into)] description: String,
     #[prop(into, default = "Yes".to_string())] confirm_text: String,
+    #[prop(default = false)] destructive: bool,
     #[prop(into, default = "No".to_string())] close_text: String,
     #[prop(into)] on_confirm: Callback<()>,
     #[prop(into)] on_close: Callback<()>,
@@ -328,7 +329,6 @@ pub fn ChangeLogPopup(
     #[prop(into, default = Signal::derive(|| false))] inprogress: Signal<bool>,
     children: ChildrenFn,
 ) -> impl IntoView {
-    let style = "font-medium rounded-lg text-sm text-center text-white px-5 py-2.5 hover:opacity-75";
     let confirm_text = StoredValue::new(confirm_text);
 
     view! {
@@ -346,13 +346,14 @@ pub fn ChangeLogPopup(
                                         loading=disabled.get() || inprogress.get()
                                         on_click=move |_| on_confirm.call(())
                                         text=confirm_text.get_value()
+                                        class=if destructive { "confirm-danger" } else { "" }
                                         icon_class=""
                                     />
                                 }
                             }}
                             <button
                                 disabled=inprogress.get()
-                                class=format!("btn bg-gray-400 {style} hover:bg-gray-300")
+                                class="btn action action-secondary"
                                 on:click=move |_| on_close.call(())
                             >
                                 {close_text.clone()}

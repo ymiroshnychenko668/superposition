@@ -614,6 +614,7 @@ pub fn ChangeLogSummary(
             title
             description
             confirm_text
+            destructive=change_type.with_value(|action| matches!(action, ChangeType::Delete))
             on_confirm
             on_close
             disabled=disabled_rws

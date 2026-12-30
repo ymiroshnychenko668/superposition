@@ -14,6 +14,10 @@ pub fn Pagination(
     total_pages: i64,
     #[prop(into)] on_change: Callback<i64>,
 ) -> impl IntoView {
+    // Keep a way back if filtering removed the last page.
+    if total_pages <= 1 && current_page <= 1 {
+        return ().into_view();
+    }
     let client_side_ready = use_client_side_ready();
     let get_updated_query = use_update_url_query();
 
@@ -98,5 +102,5 @@ pub fn Pagination(
                 "»"
             </A>
         </div>
-    }
+    }.into_view()
 }

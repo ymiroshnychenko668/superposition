@@ -222,10 +222,7 @@ pub fn Table(
                 </tbody>
             </table>
         </div>
-        <Show when=move || {
-            let pagination = pagination_props.get_value();
-            pagination.enabled && pagination.total_pages > 1
-        }>
+        <Show when=move || pagination_props.get_value().enabled>
 
             {move || {
                 let TablePaginationProps { current_page, total_pages, on_page_change, .. } = pagination_props

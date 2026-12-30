@@ -67,7 +67,7 @@ pub fn GrayPill<T: Display + Clone + 'static>(
     let data_st = StoredValue::new(data);
 
     view! {
-        <div class="badge badge-sm !h-fit py-[1px] bg-gray-200 flex gap-1">
+        <div class="badge badge-sm !h-fit py-[1px] bg-base-300 text-base-content flex gap-1">
             {if !icon_class.is_empty() {
                 view! { <i class=icon_class.clone() /> }.into_view()
             } else {
@@ -156,7 +156,7 @@ pub fn GlassyPills<T: IntoEnumIterator + Display + Eq + Hash + Copy + 'static>(
                                 <input
                                     type="checkbox"
                                     id=&input_id
-                                    class="peer hidden"
+                                    class="peer sr-only"
                                     checked=selected.get().contains(&item)
                                     on:change=move |event| {
                                         let checked = event_target_checked(&event);
@@ -165,7 +165,7 @@ pub fn GlassyPills<T: IntoEnumIterator + Display + Eq + Hash + Copy + 'static>(
                                 />
                                 <label
                                     for=&input_id
-                                    class="badge h-[30px] px-6 py-2 peer-checked:bg-purple-500 peer-checked:border-purple-500 peer-checked:text-white cursor-pointer transition duration-300 ease-in-out peer-checked:shadow-purple-500 peer-checked:shadow-md shadow-inner shadow-slate-500"
+                                    class="badge h-[30px] px-4 py-2 cursor-pointer"
                                 >
                                     {label}
                                 </label>
