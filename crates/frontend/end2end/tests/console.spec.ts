@@ -32,6 +32,23 @@ test.describe("Console appearance", () => {
     await expect(toggle).toHaveAttribute("aria-expanded", "true");
   });
 
+  test("keeps a draft when selecting a schema and changing theme", async ({ page }) => {
+    const errors: string[] = [];
+    page.on("pageerror", (error) => errors.push(error.message));
+    await page.goto(url!);
+    const create = page.getByRole("link", { name: "Create Config" });
+    await page.goto(new URL((await create.getAttribute("href"))!, page.url()).href);
+    await expect(page.getByRole("button", { name: "Submit" })).toBeEnabled();
+    const key = page.getByLabel("Key Name");
+    await key.fill("draft_key");
+    await page.getByText("Choose a type template", { exact: true }).click();
+    await page.getByText("Custom JSON Schema", { exact: true }).click();
+    await page.getByRole("button", { name: "Dark mode" }).click();
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+    await expect(key).toHaveValue("draft_key");
+    expect(errors).toEqual([]);
+  });
+
   test("keeps keys, values and actions visible on narrow screens", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto(url!);

@@ -144,10 +144,11 @@ where
                                         } else {
                                             selected_text_rws.set(selected_option.label());
                                         }
-                                        on_select.call(selected_option);
-                                        if let Some(element) = dropdown_node_ref.get() {
+                                        // The selection callback can replace this dropdown.
+                                        if let Some(element) = dropdown_node_ref.get_untracked() {
                                             let _ = element.blur();
                                         }
+                                        on_select.call(selected_option);
                                     }
                                 >
 
