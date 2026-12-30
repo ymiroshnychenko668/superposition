@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 
-// Use an isolated workspace with default config entries.
+// Use an isolated workspace with at least one top-level default config key.
 const url = process.env.SUPERPOSITION_TEST_CONFIG_URL;
 test.skip(!url, "Set SUPERPOSITION_TEST_CONFIG_URL to a test workspace's Default Config page");
 
@@ -47,6 +47,28 @@ test.describe("Console appearance", () => {
     await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
     await expect(key).toHaveValue("draft_key");
     expect(errors).toEqual([]);
+  });
+
+  test("keeps both confirmation actions visible on a phone", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(url!);
+    const key = page.locator(".config-table a.config-link:not(:has(.ri-folder-open-line))").first();
+    await page.goto(new URL((await key.getAttribute("href"))!, page.url()).href);
+    await page.getByRole("button", { name: "Delete", exact: true }).click();
+    const dialog = page.getByRole("dialog");
+    const cancel = dialog.getByRole("button", { name: "No", exact: true });
+    for (const width of [390, 320]) {
+      await page.setViewportSize({ width, height: 568 });
+      for (const button of [dialog.getByRole("button", { name: "Yes, Delete" }), cancel]) {
+        await expect(button).toBeVisible();
+        const box = (await button.boundingBox())!;
+        expect(box.x).toBeGreaterThanOrEqual(0);
+        expect(box.x + box.width).toBeLessThanOrEqual(width);
+        expect(box.y + box.height).toBeLessThanOrEqual(568);
+      }
+    }
+    await cancel.click();
+    await expect(dialog).toBeHidden();
   });
 
   test("keeps keys, values and actions visible on narrow screens", async ({ page }) => {

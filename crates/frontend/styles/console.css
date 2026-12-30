@@ -520,6 +520,9 @@ andypf-json-viewer {
 .drawer-side > div > div.p-4 { padding: 1.5rem; }
 .drawer-side .form-control + .flex.justify-end { gap: 0.625rem; }
 .drawer-side .action { flex-shrink: 1; }
+/* A wide diff or JSON toolbar must not push the dialog actions off screen. */
+dialog.modal { grid-template-columns: minmax(0, 1fr); }
+.modal-box { min-width: 0; }
 .modal-box, .dropdown-content.menu {
     background: var(--surface);
     color: var(--ink);
@@ -597,6 +600,7 @@ andypf-json-viewer {
     .card-body .flex.gap-4:has(> .stat-title) { flex-direction: column; gap: 0.5rem; }
     .drawer-side > div { width: 100%; min-width: 0; max-width: 100%; }
     .drawer-side > div > div.p-4 { padding: 1rem; }
+    .modal-box { padding: 1rem; }
     .drawer-side .action { width: auto; }
     .drawer-side :is(.input, .textarea, .select, .dropdown) { min-width: 0; max-width: 100%; }
     .table-footer:has(> .pagination) { padding-inline: 0.5rem; }

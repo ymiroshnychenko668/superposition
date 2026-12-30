@@ -50,6 +50,7 @@ pub fn Brand() -> impl IntoView {
 #[component]
 pub fn MobileNavButton() -> impl IntoView {
     let nav = expect_context::<Navigation>();
+    #[cfg(not(feature = "ssr"))]
     let trigger = nav.trigger;
     view! {
         <button
@@ -335,6 +336,7 @@ fn NavComponent(
         }
     };
     let close = move |_| close_menu();
+    #[cfg(not(feature = "ssr"))]
     let dismiss = nav.dismiss;
 
     view! {
